@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LuckyFXOGO Academy – Trade With Precision</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- Paystack -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+:root{
+  --navy:#06090f;
+  --navy2:#0d1220;
+  --card:#111827;
+  --card2:#1a2235;
+  --blue:#1a56ff;
+  --blue2:#3b6fff;
+  --green:#00c896;
+  --white:#f0f4ff;
+  --grey:#8a9ab5;
+  --border:rgba(255,255,255,0.07);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--navy);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:4px;}
+img{display:block;width:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+.page{display:none;}.page.active{display:block;}
+
+/* ═══ GLOBAL ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,86,255,.4)}70%{box-shadow:0 0 0 14px rgba(26,86,255,0)}}
+@keyframes shimmer{0%{background-position:-1000px 0}100%{background-position:1000px 0}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes navSlideDown{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes borderPulse{0%,100%{border-color:rgba(26,86,255,.2)}50%{border-color:rgba(26,86,255,.7)}}
+@keyframes particleFloat{0%{transform:translateY(0) translateX(0);opacity:1}100%{transform:translateY(-100vh) translateX(50px);opacity:0}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 20px rgba(26,86,255,0)}50%{text-shadow:0 0 40px rgba(26,86,255,.6),0 0 80px rgba(26,86,255,.3)}}
+@keyframes revealLine{from{width:0}to{width:100%}}
+@keyframes cardEntrance{from{opacity:0;transform:translateY(40px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes iconBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waveBar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.6)}}
+@keyframes tiltBounce{0%{transform:rotate(0deg)}25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}100%{transform:rotate(0deg)}}
+
+/* Intersection observer based animation classes */
+.anim-ready{opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+.anim-ready.visible{opacity:1;transform:translateY(0);}
+.anim-left{opacity:0;transform:translateX(-40px);transition:opacity .7s ease, transform .7s ease;}
+.anim-left.visible{opacity:1;transform:translateX(0);}
+.anim-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease, transform .7s ease;}
+.anim-right.visible{opacity:1;transform:translateX(0);}
+.anim-scale{opacity:0;transform:scale(0.88);transition:opacity .6s ease, transform .6s ease;}
+.anim-scale.visible{opacity:1;transform:scale(1);}
+.anim-delay-1{transition-delay:.1s!important;}
+.anim-delay-2{transition-delay:.2s!important;}
+.anim-delay-3{transition-delay:.3s!important;}
+.anim-delay-4{transition-delay:.4s!important;}
+.anim-delay-5{transition-delay:.5s!important;}
+
+/* Particles */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--blue);animation:particleFloat linear infinite;}
+.particle:nth-child(odd){background:var(--green);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(6,9,15,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);animation:navSlideDown .5s ease both;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none;transition:transform .25s;}
+.logo:hover{transform:scale(1.03);}
+.logo-icon{width:34px;height:34px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;transition:transform .3s;animation:pulse 3s infinite;}
+.logo:hover .logo-icon{transform:rotate(10deg);}
+.logo .bl{color:var(--blue);}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--grey);cursor:pointer;transition:color .2s,transform .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--blue);border-radius:2px;transition:width .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.875rem;cursor:pointer;transition:.25s;position:relative;overflow:hidden;}
+.nav-cta::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.15);border-radius:50%;transform:translate(-50%,-50%);transition:.5s;}
+.nav-cta:hover::before{width:300px;height:300px;}
+.nav-cta:hover{background:var(--blue2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,86,255,.4);}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hbg span{width:22px;height:2px;background:var(--white);border-radius:2px;transition:.3s;}
+.hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mob-nav{display:none;position:fixed;top:68px;left:0;right:0;z-index:199;background:rgba(6,9,15,.98);backdrop-filter:blur(20px);padding:10px 6% 24px;border-bottom:1px solid var(--border);animation:fadeUp .3s ease;}
+.mob-nav.open{display:block;}
+.mob-nav a{display:block;padding:13px 0;font-size:1rem;color:var(--grey);border-bottom:1px solid var(--border);cursor:pointer;transition:color .2s,padding-left .2s;}
+.mob-nav a:hover{color:var(--white);padding-left:8px;}
+.mob-nav .mcta{margin-top:16px;display:block;background:var(--blue);color:#fff;text-align:center;padding:13px;border-radius:8px;font-weight:600;transition:.2s;}
+.mob-nav .mcta:hover{background:var(--blue2);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.25s;position:relative;overflow:hidden;}
+.btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.15);border-radius:50%;transform:translate(-50%,-50%);transition:.5s;}
+.btn:active::after{width:300px;height:300px;opacity:0;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-blue:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,86,255,.45);}
+.btn-out{background:transparent;color:var(--white);border:1.5px solid var(--border);}
+.btn-out:hover{border-color:rgba(26,86,255,.5);background:rgba(26,86,255,.08);transform:translateY(-2px);}
+
+/* LAYOUT */
+.wrap{max-width:1200px;margin:0 auto;padding:0 6%;}
+.sec{padding:90px 0;}
+.slabel{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:2.5px;color:var(--blue2);font-weight:700;margin-bottom:14px;animation:slideUp .5s ease both;}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;line-height:1.2;margin-bottom:14px;}
+.sub{color:var(--grey);font-size:1rem;line-height:1.8;max-width:560px;}
+.tag-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(26,86,255,.1);border:1px solid rgba(26,86,255,.2);border-radius:30px;padding:5px 14px;font-size:.75rem;color:var(--blue2);margin-bottom:20px;animation:borderPulse 3s infinite;}
+.tag-pill .dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s infinite;}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(145deg,#06090f 0%,#0a1025 55%,#06090f 100%);display:flex;align-items:center;padding-top:68px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:550px;height:550px;border-radius:50%;background:radial-gradient(circle,rgba(26,86,255,.14) 0%,transparent 68%);pointer-events:none;animation:float 8s ease-in-out infinite;}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,150,.08) 0%,transparent 68%);pointer-events:none;animation:float 10s ease-in-out infinite reverse;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:80px 0;position:relative;z-index:1;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5vw,3.7rem);font-weight:800;line-height:1.1;margin-bottom:20px;}
+h1 .hl{color:var(--blue);animation:glowPulse 4s ease infinite;}
+h1 .hlg{color:var(--green);}
+.hero-left{animation:slideInLeft .8s ease both;}
+.hero-p{color:var(--grey);font-size:1.05rem;line-height:1.8;margin-bottom:32px;max-width:480px;}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-right{position:relative;display:flex;justify-content:center;animation:slideInRight .8s .2s ease both;}
+.hphoto{width:100%;max-width:420px;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);border:1px solid var(--border);position:relative;z-index:1;transition:transform .4s;}
+.hphoto:hover{transform:scale(1.02);}
+.hphoto img{height:500px;object-fit:cover;object-position:top center;transition:transform .5s;}
+.hphoto:hover img{transform:scale(1.05);}
+.fcrd{position:absolute;bottom:-18px;left:-18px;z-index:2;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite;transition:.25s;}
+.fcrd:hover{transform:scale(1.05);border-color:rgba(26,86,255,.4);}
+.fcrd .icon{font-size:1.8rem;animation:iconBounce 2s ease-in-out infinite;}
+.fc-l{font-size:.7rem;color:var(--grey);}
+.fc-v{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;}
+.fbadge{position:absolute;top:-14px;right:-14px;z-index:2;background:var(--blue);border-radius:10px;padding:12px 16px;text-align:center;box-shadow:0 8px 24px rgba(26,86,255,.5);animation:float 6s ease-in-out infinite .5s;transition:.25s;}
+.fbadge:hover{transform:scale(1.08);}
+.fbadge .bn{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;}
+.fbadge .bl{font-size:.68rem;opacity:.85;}
+
+/* WAVE BARS (decorative hero) */
+.wave-bars{display:flex;align-items:flex-end;gap:3px;height:30px;margin-bottom:24px;}
+.wave-bar{width:4px;border-radius:2px;background:var(--blue);opacity:.6;}
+.wave-bar:nth-child(1){height:60%;animation:waveBar 1s ease-in-out infinite;}
+.wave-bar:nth-child(2){height:80%;animation:waveBar 1s ease-in-out infinite .1s;}
+.wave-bar:nth-child(3){height:100%;animation:waveBar 1s ease-in-out infinite .2s;}
+.wave-bar:nth-child(4){height:70%;animation:waveBar 1s ease-in-out infinite .3s;}
+.wave-bar:nth-child(5){height:90%;animation:waveBar 1s ease-in-out infinite .4s;}
+.wave-bar:nth-child(6){height:50%;animation:waveBar 1s ease-in-out infinite .5s;}
+.wave-bar:nth-child(7){height:75%;animation:waveBar 1s ease-in-out infinite .15s;}
+
+/* STATS */
+.stats-row{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:34px 0;}
+.stat-i{padding:10px 20px;border-right:1px solid var(--border);transition:.3s;}
+.stat-i:hover{background:rgba(26,86,255,.05);}
+.stat-i:last-child{border-right:none;}
+.sn{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--blue);transition:.3s;}
+.stat-i:hover .sn{color:var(--green);transform:scale(1.1);}
+.sl{font-size:.82rem;color:var(--grey);margin-top:4px;}
+
+/* ABOUT STRIP */
+.about-strip{background:var(--navy2);}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.aimg{border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid var(--border);transition:.4s;}
+.aimg:hover{transform:scale(1.01);box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.aimg img{height:520px;object-fit:cover;object-position:top center;transition:transform .5s;}
+.aimg:hover img{transform:scale(1.04);}
+.ck-list{list-style:none;margin-bottom:32px;}
+.ck-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:.95rem;color:var(--grey);border-bottom:1px solid var(--border);transition:.2s;}
+.ck-list li:hover{color:var(--white);padding-left:4px;}
+.ck-list li:last-child{border-bottom:none;}
+.ck-list li .ck{min-width:22px;height:22px;background:rgba(0,200,150,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--green);margin-top:1px;transition:transform .2s;}
+.ck-list li:hover .ck{transform:scale(1.2);}
+
+/* BENEFITS */
+.ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px;}
+.ben-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.35s;position:relative;}
+.ben-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,86,255,.04),transparent);opacity:0;transition:.35s;}
+.ben-card:hover{border-color:rgba(26,86,255,.35);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.ben-card:hover::before{opacity:1;}
+.ben-card img{height:200px;object-fit:cover;transition:transform .5s;}
+.ben-card:hover img{transform:scale(1.07);}
+.ben-body{padding:20px;}
+.ben-body h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+.ben-body p{font-size:.88rem;color:var(--grey);line-height:1.7;}
+
+/* SERVICES */
+.svc-row{background:var(--navy2);}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 28px;transition:.3s;position:relative;overflow:hidden;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transition:.3s;transform-origin:left;}
+.svc-card:hover{border-color:rgba(26,86,255,.3);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-icon{width:48px;height:48px;border-radius:10px;background:rgba(26,86,255,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;transition:.3s;}
+.svc-card:hover .svc-icon{transform:scale(1.15) rotate(5deg);background:rgba(26,86,255,.2);}
+.svc-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:10px;}
+.svc-card p{font-size:.88rem;color:var(--grey);line-height:1.75;margin-bottom:20px;}
+.svc-price{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--blue);margin-bottom:16px;}
+.svc-price span{font-size:.9rem;font-weight:400;color:var(--grey);}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:.3s;position:relative;overflow:hidden;}
+.tcard::after{content:'"';position:absolute;top:10px;right:16px;font-size:5rem;font-family:'Syne',sans-serif;font-weight:900;color:rgba(26,86,255,.06);line-height:1;}
+.tcard:hover{border-color:rgba(26,86,255,.3);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.4);}
+.tstars{color:#f5c842;font-size:.85rem;margin-bottom:12px;}
+.ttxt{font-size:.9rem;color:var(--grey);line-height:1.75;margin-bottom:16px;font-style:italic;}
+.tauth{display:flex;align-items:center;gap:10px;}
+.tav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:#fff;transition:.3s;}
+.tcard:hover .tav{transform:scale(1.1);}
+.tname{font-weight:600;font-size:.9rem;}
+.trole{font-size:.78rem;color:var(--grey);}
+
+/* PHYSICAL ACADEMY */
+.phys-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px;}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mimg{border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:.3s;}
+.mimg:hover{transform:scale(1.02);border-color:rgba(26,86,255,.3);}
+.mimg img{height:175px;object-fit:cover;transition:transform .5s;}
+.mimg:hover img{transform:scale(1.07);}
+.mleft{display:flex;flex-direction:column;gap:10px;}
+.mimg.tall img{height:360px;}
+
+/* CTA BANNER */
+.cta-ban{background:linear-gradient(135deg,#0d1635 0%,#0a1025 50%,#0d1635 100%);background-size:200% 200%;animation:gradientShift 8s ease infinite;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:80px 6%;}
+.cta-ban h2{max-width:600px;margin:0 auto 14px;}
+.cta-ban p{color:var(--grey);font-size:1rem;max-width:480px;margin:0 auto 32px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* PAGE HERO */
+.ph{background:linear-gradient(160deg,#06090f 0%,#0a1228 100%);padding:130px 0 70px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.ph::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(26,86,255,.1) 0%,transparent 70%);pointer-events:none;}
+.ph h1{font-size:clamp(2rem,5vw,3.2rem);animation:fadeUp .8s ease both;}
+.ph p{color:var(--grey);max-width:560px;margin:14px auto 0;font-size:1rem;line-height:1.8;animation:fadeUp .8s .2s ease both;}
+
+/* PLANS */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 28px;transition:.3s;position:relative;overflow:hidden;}
+.plan::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transition:.35s;transform-origin:center;}
+.plan.feat{border-color:var(--blue);background:linear-gradient(160deg,#111c3a 0%,#111827 100%);}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;font-size:.72rem;font-weight:700;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;animation:pulse 3s infinite;}
+.plan:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.plan:hover::before{transform:scaleX(1);}
+.plan-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--grey);margin-bottom:8px;}
+.plan-price{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;margin-bottom:6px;}
+.plan-price span{font-size:1rem;font-weight:400;color:var(--grey);}
+.plan-desc{font-size:.87rem;color:var(--grey);margin-bottom:22px;line-height:1.7;}
+.plan-feats{list-style:none;margin-bottom:28px;}
+.plan-feats li{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:.88rem;color:var(--grey);border-bottom:1px solid var(--border);transition:.2s;}
+.plan-feats li:hover{color:var(--white);}
+.plan-feats li:last-child{border-bottom:none;}
+.plan-feats li .chk{color:var(--green);font-size:.8rem;}
+
+/* MENTOR PROFILE */
+.mpro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:64px;}
+.mpimg{border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);border:1px solid var(--border);transition:.4s;}
+.mpimg:hover{transform:scale(1.01);}
+.mpimg img{height:540px;object-fit:cover;object-position:top center;transition:transform .5s;}
+.mpimg:hover img{transform:scale(1.04);}
+
+/* SIGNALS */
+.sig-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:56px;}
+.simg{border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid var(--border);transition:.4s;}
+.simg:hover{transform:scale(1.01);}
+.simg img{height:420px;object-fit:cover;transition:transform .5s;}
+.simg:hover img{transform:scale(1.06);}
+.sf-list{list-style:none;margin-bottom:28px;}
+.sf-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;font-size:.92rem;border-bottom:1px solid var(--border);transition:.2s;}
+.sf-list li:hover{padding-left:6px;}
+.sf-list li:last-child{border-bottom:none;}
+.sf-ic{width:28px;height:28px;border-radius:6px;background:rgba(0,200,150,.12);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--green);min-width:28px;transition:.3s;}
+.sf-list li:hover .sf-ic{transform:scale(1.15);background:rgba(0,200,150,.2);}
+.sf-tx b{display:block;font-weight:600;font-size:.9rem;margin-bottom:2px;}
+.sf-tx span{font-size:.82rem;color:var(--grey);}
+.sig-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+.splan{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;text-align:center;transition:.3s;position:relative;overflow:hidden;}
+.splan::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(26,86,255,.05),transparent);transition:.5s;}
+.splan:hover::before{left:100%;}
+.splan:hover{border-color:rgba(26,86,255,.35);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.splan.pop{border-color:var(--blue);}
+.splan .dur{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--grey);margin-bottom:10px;}
+.splan .pr{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;margin-bottom:16px;}
+.splan .sfl{list-style:none;margin-bottom:22px;text-align:left;}
+.splan .sfl li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:.87rem;color:var(--grey);border-bottom:1px solid var(--border);transition:.2s;}
+.splan .sfl li:hover{color:var(--white);}
+.splan .sfl li:last-child{border-bottom:none;}
+.splan .sfl li span{color:var(--green);}
+
+/* ACCOUNT MANAGEMENT */
+.acct-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:56px;}
+.acimg{border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);border:1px solid var(--border);transition:.4s;}
+.acimg:hover{transform:scale(1.01);}
+.acimg img{height:440px;object-fit:cover;transition:transform .5s;}
+.acimg:hover img{transform:scale(1.06);}
+.acft-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.acft{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;transition:.3s;position:relative;overflow:hidden;}
+.acft::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,86,255,.04),transparent);opacity:0;transition:.3s;}
+.acft:hover{border-color:rgba(26,86,255,.3);transform:translateY(-4px);}
+.acft:hover::before{opacity:1;}
+.acft .fi{font-size:1.8rem;margin-bottom:12px;transition:.3s;display:inline-block;}
+.acft:hover .fi{transform:scale(1.2) rotate(5deg);}
+.acft h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px;}
+.acft p{font-size:.85rem;color:var(--grey);line-height:1.7;}
+
+/* CONTACT */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;}
+.ci h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:20px;}
+.citm{display:flex;align-items:flex-start;gap:14px;padding:18px 0;border-bottom:1px solid var(--border);transition:.25s;}
+.citm:hover{padding-left:6px;}
+.cicn{width:42px;height:42px;border-radius:10px;background:rgba(26,86,255,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;min-width:42px;transition:.3s;}
+.citm:hover .cicn{transform:scale(1.1);background:rgba(26,86,255,.2);}
+.cl{font-size:.78rem;color:var(--grey);margin-bottom:4px;}
+.cv{font-size:.95rem;font-weight:500;}
+.soc-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+.soc-btn{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:.85rem;font-weight:500;cursor:pointer;transition:.25s;color:var(--white);}
+.soc-btn:hover{border-color:rgba(26,86,255,.4);background:rgba(26,86,255,.08);transform:translateY(-2px);}
+.cf{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:36px;transition:.3s;}
+.cf:hover{border-color:rgba(26,86,255,.2);}
+.cf h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:24px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:.82rem;color:var(--grey);margin-bottom:7px;font-weight:500;}
+.fg input,.fg textarea,.fg select{width:100%;background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--white);outline:none;transition:.25s;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,255,.12);}
+.fg textarea{height:120px;resize:vertical;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fsuc{display:none;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.25);border-radius:10px;padding:16px;text-align:center;color:var(--green);font-size:.9rem;margin-top:16px;animation:fadeUp .5s ease both;}
+
+/* FOOTER */
+footer{background:var(--navy2);border-top:1px solid var(--border);padding:60px 0 30px;}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.fbrand p{font-size:.88rem;color:var(--grey);line-height:1.75;margin-top:14px;max-width:280px;}
+.fcol h4{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:18px;}
+.fcol ul{list-style:none;}
+.fcol ul li{margin-bottom:10px;}
+.fcol ul li a{font-size:.87rem;color:var(--grey);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px;}
+.fcol ul li a:hover{color:var(--white);padding-left:4px;}
+.fbot{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--border);font-size:.82rem;color:var(--grey);flex-wrap:wrap;gap:8px;}
+.fbot .cra-credit{color:var(--blue2);font-weight:600;font-size:.82rem;}
+.fbot .cra-credit a{color:var(--blue2);transition:.2s;}
+.fbot .cra-credit a:hover{color:var(--white);}
+
+/* ABOUT PAGE */
+.abh{min-height:72vh;display:flex;align-items:center;padding:130px 0 70px;background:linear-gradient(145deg,#06090f 0%,#0a1228 60%,#06090f 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.abh::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(26,86,255,.12) 0%,transparent 65%);animation:float 10s ease-in-out infinite;}
+.abhg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.abhimg{border-radius:18px;overflow:hidden;box-shadow:0 28px 72px rgba(0,0,0,.65);border:1px solid var(--border);transition:.4s;}
+.abhimg:hover{transform:scale(1.01);}
+.abhimg img{height:520px;object-fit:cover;object-position:top center;transition:transform .5s;}
+.abhimg:hover img{transform:scale(1.04);}
+
+/* ═══ ENROLLMENT PAGE ═══ */
+.enroll-hero{background:linear-gradient(160deg,#06090f 0%,#0a1228 50%,#060f1f 100%);padding:130px 0 70px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.enroll-hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:700px;height:350px;background:radial-gradient(ellipse,rgba(26,86,255,.12) 0%,transparent 70%);}
+.enroll-hero h1{animation:fadeUp .8s ease both;}
+.enroll-hero p{animation:fadeUp .8s .2s ease both;}
+
+.enroll-wrap{max-width:760px;margin:0 auto;padding:0 6%;}
+.enroll-sec{padding:70px 0 100px;}
+
+.plan-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px;}
+.plan-opt{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.25s;position:relative;}
+.plan-opt:hover{border-color:rgba(26,86,255,.4);transform:translateY(-3px);}
+.plan-opt.selected{border-color:var(--blue);background:rgba(26,86,255,.08);}
+.plan-opt.selected::after{content:'✓';position:absolute;top:8px;right:10px;width:22px;height:22px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;}
+.plan-opt .po-type{font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--grey);margin-bottom:6px;}
+.plan-opt .po-price{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white);}
+.plan-opt .po-name{font-size:.82rem;color:var(--grey);margin-top:4px;}
+
+.enroll-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;}
+.enroll-form h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.enroll-form h3 .step-badge{background:var(--blue);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;min-width:26px;}
+.section-divider{height:1px;background:var(--border);margin:28px 0;}
+.selected-plan-display{background:rgba(26,86,255,.08);border:1px solid rgba(26,86,255,.2);border-radius:10px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;}
+.spd-left{font-size:.85rem;color:var(--grey);}
+.spd-right{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--blue);}
+.pay-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;border:none;padding:15px 28px;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:.3s;position:relative;overflow:hidden;}
+.pay-btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.15);border-radius:50%;transform:translate(-50%,-50%);transition:.6s;}
+.pay-btn:hover::before{width:400px;height:400px;}
+.pay-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(26,86,255,.5);}
+.pay-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.pay-icon{font-size:1.2rem;}
+.trust-badges{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap;}
+.trust-badge{display:flex;align-items:center;gap:6px;font-size:.77rem;color:var(--grey);}
+.trust-badge span{color:var(--green);}
+.enroll-success{display:none;background:rgba(0,200,150,.06);border:1px solid rgba(0,200,150,.3);border-radius:14px;padding:40px;text-align:center;animation:scaleIn .5s ease both;}
+.enroll-success .es-icon{font-size:3.5rem;margin-bottom:16px;animation:iconBounce 1s ease-in-out 3;}
+.enroll-success h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--green);margin-bottom:10px;}
+.enroll-success p{color:var(--grey);font-size:.92rem;line-height:1.75;}
+
+/* Loading spinner */
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+.gallery-grid > div{border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:.35s;}
+.gallery-grid > div:hover{transform:scale(1.02);border-color:rgba(26,86,255,.3);}
+.gallery-grid > div img{height:260px;object-fit:cover;transition:transform .5s;}
+.gallery-grid > div:hover img{transform:scale(1.08);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-grid,.ag,.mpro,.sig-intro,.acct-intro,.cg,.abhg,.enroll-wrap{grid-template-columns:1fr;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-right{order:-1;}
+  .abhimg{order:-1;}
+  .ben-grid,.svc-grid,.plans-grid,.tgrid,.sig-plans,.acft-grid{grid-template-columns:1fr;}
+  .fg2{grid-template-columns:1fr 1fr;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .phys-grid{grid-template-columns:1fr;}
+  .plan-select-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links,.nav-cta{display:none;}
+  .hbg{display:flex;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .stat-i{border-right:none;border-bottom:1px solid var(--border);padding:16px;}
+  .stat-i:nth-child(odd){border-right:1px solid var(--border);}
+  .fg2{grid-template-columns:1fr;}
+  .mosaic{grid-template-columns:1fr;}
+  .fr{grid-template-columns:1fr;}
+  .hbtns,.cta-btns{flex-direction:column;align-items:stretch;}
+  .fcrd{left:-6px;bottom:-6px;}
+  .fbadge{right:-6px;top:-6px;}
+  .plans-grid,.sig-plans{grid-template-columns:1fr;}
+  .enroll-form{padding:24px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:540px){
+  .gallery-grid{grid-template-columns:1fr;}
+  .two-col-text{grid-template-columns:1fr!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="gp('home')">
+    <div class="logo-icon">L</div>
+    <div>Lucky<span class="bl">FX</span>OGO</div>
+  </div>
+  <div class="nav-links">
+    <a onclick="gp('home')" id="nh" class="active">Home</a>
+    <a onclick="gp('about')" id="na">About</a>
+    <a onclick="gp('mentorship')" id="nm">Mentorship</a>
+    <a onclick="gp('signals')" id="ns">Signals</a>
+    <a onclick="gp('account')" id="nac">Account Mgmt</a>
+    <a onclick="gp('contact')" id="nc">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="gp('enroll')">Enroll Now</button>
+  <div class="hbg" id="hbg" onclick="tmob()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-nav" id="mobn">
+  <a onclick="gp('home');tmob()">Home</a>
+  <a onclick="gp('about');tmob()">About</a>
+  <a onclick="gp('mentorship');tmob()">Mentorship</a>
+  <a onclick="gp('signals');tmob()">Signals</a>
+  <a onclick="gp('account');tmob()">Account Management</a>
+  <a onclick="gp('contact');tmob()">Contact</a>
+  <a class="mcta" onclick="gp('enroll');tmob()">Enroll Now →</a>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="particles" id="particles-home"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="wave-bars">
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          </div>
+          <div class="tag-pill"><span class="dot"></span> Now Enrolling — Limited Spots</div>
+          <h1>Trade Smarter.<br/>Build <span class="hl">Real</span><br/><span class="hlg">Consistency.</span></h1>
+          <p class="hero-p">Most traders don't fail because of strategy — they fail because of decision making. I help serious traders build structured execution, risk discipline, and real market understanding without gambling or chasing signals.</p>
+          <div class="hbtns">
+            <button class="btn btn-blue" onclick="gp('enroll')">Start Your Journey →</button>
+            <button class="btn btn-out" onclick="gp('about')">Meet Lucky</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hphoto">
+            <img src="https://framerusercontent.com/images/QKQIPACO7jNIhODIjKcNSlz904s.jpg" alt="Lucky FX OGO"/>
+          </div>
+          <div class="fcrd">
+            <div class="icon">🎓</div>
+            <div><div class="fc-l">Students Trained</div><div class="fc-v">500+</div></div>
+          </div>
+          <div class="fbadge">
+            <div class="bn">4+</div>
+            <div class="bl">Years<br/>Trading</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="wrap">
+      <div class="stats-inner">
+        <div class="stat-i anim-ready"><div class="sn">500+</div><div class="sl">Students Trained</div></div>
+        <div class="stat-i anim-ready anim-delay-1"><div class="sn">4+</div><div class="sl">Years Experience</div></div>
+        <div class="stat-i anim-ready anim-delay-2"><div class="sn">95%</div><div class="sl">Signal Accuracy</div></div>
+        <div class="stat-i anim-ready anim-delay-3"><div class="sn">3</div><div class="sl">Service Plans</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec about-strip">
+    <div class="wrap">
+      <div class="ag">
+        <div class="aimg anim-left"><img src="https://framerusercontent.com/images/olkkcPg6DX1Efb59WXioURRHS8.png" alt="Lucky FX OGO"/></div>
+        <div class="anim-right">
+          <div class="slabel">Meet Your Mentor</div>
+          <h2>Built on Experience.<br/>Refined by the Market.</h2>
+          <p class="sub" style="margin-bottom:24px;">I've spent the past four years immersed in the markets, sharpening my edge through real-world experience. Every lesson comes from strategies I personally execute — no theory, no recycled concepts.</p>
+          <ul class="ck-list">
+            <li><span class="ck">✓</span> 4+ years of live market trading experience</li>
+            <li><span class="ck">✓</span> Practical frameworks built from real trades</li>
+            <li><span class="ck">✓</span> Physical academy in Benin City, Edo State</li>
+            <li><span class="ck">✓</span> One-on-one mentorship available</li>
+            <li><span class="ck">✓</span> Active Telegram trading community</li>
+          </ul>
+          <button class="btn btn-blue" onclick="gp('about')">Full Story →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="slabel anim-ready">Why Join Us</div>
+      <h2 class="anim-ready anim-delay-1">Benefits of Joining<br/>LuckyFXOGO Academy</h2>
+      <p class="sub anim-ready anim-delay-2">Informed traders build lasting success. Gain clarity and confidence to execute with precision.</p>
+      <div class="ben-grid">
+        <div class="ben-card anim-ready anim-delay-1">
+          <img src="https://framerusercontent.com/images/JiDv27Fk8O0qQejRRMxRLqEPOA.jpg" alt="Community"/>
+          <div class="ben-body"><h3>🤝 A Thriving Community of Traders</h3><p>Join a community of like-minded, ambitious traders who share insights, strategies, and motivation. Grow together, learn together, and win together.</p></div>
+        </div>
+        <div class="ben-card anim-ready anim-delay-2">
+          <img src="https://framerusercontent.com/images/Vv8Z3iC9ZuvlrWySNMTc3taiq4.jpg" alt="Knowledge"/>
+          <div class="ben-body"><h3>📊 Deep Forex Knowledge & Clarity</h3><p>Gain a solid understanding of market structure, risk management, and real trading psychology — no confusion, no guesswork, just clarity.</p></div>
+        </div>
+        <div class="ben-card anim-ready anim-delay-3">
+          <img src="https://framerusercontent.com/images/IrGp9cBKD97FOWLV3yYNTPNTJ98.jpg" alt="Live Sessions"/>
+          <div class="ben-body"><h3>🔴 Live Trading Sessions</h3><p>Watch and learn as Lucky analyzes the markets, executes live trades, and breaks down his strategies in real time.</p></div>
+        </div>
+        <div class="ben-card anim-ready anim-delay-4">
+          <img src="https://framerusercontent.com/images/2MG3sgjTNavzq7HsFSOlilLB4Tw.jpg" alt="Mentorship"/>
+          <div class="ben-body"><h3>🎯 One-on-One Mentorship & Guidance</h3><p>Get personalized mentorship for your trading journey — from beginner to pro, with step-by-step guidance to achieve consistent results.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec svc-row">
+    <div class="wrap">
+      <div class="slabel anim-ready">Our Services</div>
+      <h2 class="anim-ready anim-delay-1">Everything You Need<br/>to Succeed in Forex</h2>
+      <p class="sub anim-ready anim-delay-2">Trusted guidance. Accurate signals. Proven results — your journey to consistency starts here.</p>
+      <div class="svc-grid">
+        <div class="svc-card anim-ready anim-delay-1">
+          <div class="svc-icon">📡</div>
+          <h3>VIP Signals</h3>
+          <p>Get accurate daily trade signals with full analysis and market breakdowns. Trade confidently and profit even while you're still learning.</p>
+          <div class="svc-price">From $65<span>/mo</span></div>
+          <button class="btn btn-out" style="width:100%;justify-content:center;" onclick="gp('signals')">View Plans</button>
+        </div>
+        <div class="svc-card anim-ready anim-delay-2" style="border-color:rgba(26,86,255,.4);">
+          <div class="svc-icon">🎓</div>
+          <h3>Mentorship</h3>
+          <p>Learn directly from Lucky and master the exact strategies behind consistent profits. Get live sessions, lifetime access, and personal guidance.</p>
+          <div class="svc-price">From $65</div>
+          <button class="btn btn-blue" style="width:100%;justify-content:center;" onclick="gp('enroll')">Enroll Now</button>
+        </div>
+        <div class="svc-card anim-ready anim-delay-3">
+          <div class="svc-icon">💼</div>
+          <h3>Account Management</h3>
+          <p>Let our experts trade your account while you earn passively. Safe profit-sharing, full transparency, and weekly updates — zero stress.</p>
+          <div class="svc-price">Custom</div>
+          <button class="btn btn-out" style="width:100%;justify-content:center;" onclick="gp('account')">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="slabel anim-ready">Physical Academy</div>
+      <h2 class="anim-ready anim-delay-1">Train In-Person at Our<br/>Benin City Campus</h2>
+      <div class="phys-grid">
+        <div class="anim-left">
+          <p class="sub" style="margin-bottom:20px;">Located at No. 165, Airport Road, Benin City, Edo State. Our physical academy provides traders with a focused learning environment designed to build skill and confidence.</p>
+          <p style="color:var(--grey);font-size:.92rem;line-height:1.8;margin-bottom:28px;">Whether you're a complete beginner or looking to sharpen your strategies, our in-person sessions combine practical mentorship, live market analysis, and one-on-one support.</p>
+          <button class="btn btn-blue" onclick="gp('enroll')">Register Now →</button>
+        </div>
+        <div class="mosaic anim-right">
+          <div class="mleft">
+            <div class="mimg"><img src="https://framerusercontent.com/images/YVLDtk9jtb81VzOBl7niLGLs3Uk.jpg" alt="Academy"/></div>
+            <div class="mimg"><img src="https://framerusercontent.com/images/b9c57Cy4AZkJAmr2flkNjwHkX0.jpg" alt="Academy"/></div>
+          </div>
+          <div class="mimg tall"><img src="https://framerusercontent.com/images/Q9Aejwsyff1g6J5PKIINiVfbQ4A.jpg" alt="Academy"/></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--navy2);">
+    <div class="wrap">
+      <div class="slabel anim-ready">Student Results</div>
+      <h2 class="anim-ready anim-delay-1">What Our Students Are Saying</h2>
+      <div class="tgrid">
+        <div class="tcard anim-ready anim-delay-1"><div class="tstars">★★★★★</div><p class="ttxt">"Joining LuckyFXOGO completely changed my trading journey. I used to blow accounts almost every week, but now I trade with confidence and proper risk management."</p><div class="tauth"><div class="tav">S</div><div><div class="tname">Samuel O.</div><div class="trole">Forex Trader</div></div></div></div>
+        <div class="tcard anim-ready anim-delay-2"><div class="tstars">★★★★★</div><p class="ttxt">"I joined with zero knowledge about Forex, and now I can confidently analyze charts on my own. The mentorship community is very supportive!"</p><div class="tauth"><div class="tav">P</div><div><div class="tname">Precious E.</div><div class="trole">Student</div></div></div></div>
+        <div class="tcard anim-ready anim-delay-3"><div class="tstars">★★★★★</div><p class="ttxt">"Before LuckyFXOGO, I was just guessing in the market. The way they teach makes even the toughest concepts simple. I made my first consistent profit in just two months!"</p><div class="tauth"><div class="tav">G</div><div><div class="tname">Grace A.</div><div class="trole">Trader</div></div></div></div>
+        <div class="tcard anim-ready anim-delay-1"><div class="tstars">★★★★★</div><p class="ttxt">"This is the best trading academy I've joined. The live sessions, one-on-one support, and weekly trade breakdowns make learning so easy."</p><div class="tauth"><div class="tav">C</div><div><div class="tname">Chidera I.</div><div class="trole">Student</div></div></div></div>
+        <div class="tcard anim-ready anim-delay-2"><div class="tstars">★★★★★</div><p class="ttxt">"What I love about Lucky FX is how practical the classes are. They don't just teach theory — they teach you how to apply it in live market situations."</p><div class="tauth"><div class="tav">D</div><div><div class="tname">Daniel M.</div><div class="trole">Trader</div></div></div></div>
+        <div class="tcard anim-ready anim-delay-3"><div class="tstars">★★★★★</div><p class="ttxt">"Lucky FX isn't just a trading group — it's a family. The support, motivation, and consistency from the mentors keep me going every day."</p><div class="tauth"><div class="tav">A</div><div><div class="tname">Anita K.</div><div class="trole">Community Member</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-ban">
+    <div class="slabel">Join the Movement</div>
+    <h2 class="anim-ready">Start Your Trading Journey Today</h2>
+    <p class="anim-ready anim-delay-1">You've seen the mission. Now it's time to write your own success story. Don't just watch others win — it's your turn.</p>
+    <div class="cta-btns anim-ready anim-delay-2">
+      <button class="btn btn-blue" onclick="gp('enroll')">Enroll Now →</button>
+      <a href="https://t.me/ChartChampionsProfitPower" target="_blank" class="btn btn-out">Free Community →</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with the knowledge, mentorship, and precision signals needed to achieve consistency and success.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('about')">About</a></li><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">Signals</a></li><li><a onclick="gp('account')">Account Mgmt</a></li></ul></div>
+        <div class="fcol"><h4>Services</h4><ul><li><a onclick="gp('enroll')">Physical Class</a></li><li><a onclick="gp('enroll')">Online Class</a></li><li><a onclick="gp('enroll')">1-on-1</a></li><li><a onclick="gp('signals')">VIP Signals</a></li><li><a onclick="gp('account')">Account Mgmt</a></li></ul></div>
+        <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+2349042951791">+234 904 295 1791</a></li><li><a href="https://t.me/ChartChampionsProfitPower" target="_blank">Telegram</a></li><li><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank">Instagram</a></li><li><a href="https://twitter.com/LuckyFxOgo" target="_blank">@LuckyFxOgo (X)</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span>No. 165 Airport Road, Benin City, Edo State</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="page" id="page-about">
+  <section class="abh">
+    <div class="particles" id="particles-about"></div>
+    <div class="wrap">
+      <div class="abhg">
+        <div class="anim-left">
+          <div class="slabel">About Lucky FX OGO</div>
+          <h1>Built on Experience.<br/><span class="hl">Refined by</span><br/>the Market.</h1>
+          <p style="color:var(--grey);font-size:1rem;line-height:1.85;margin:20px 0 30px;max-width:480px;">I've spent the past four years immersed in the markets, sharpening my edge through real-world experience. Every lesson inside this mentorship comes from strategies I personally execute — no theory, no recycled concepts. Just practical trading frameworks that work.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-blue" onclick="gp('enroll')">Join Mentorship</button>
+            <a href="https://t.me/ChartChampionsProfitPower" target="_blank" class="btn btn-out">Free Community</a>
+          </div>
+        </div>
+        <div class="abhimg anim-right"><img src="https://framerusercontent.com/images/flnQxzL6btltYu7GZgdbyWWZgo.jpg" alt="Lucky FX OGO"/></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="slabel anim-ready">The Mission</div>
+      <h2 class="anim-ready anim-delay-1">Why I Started This Academy</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;" class="two-col-text">
+        <div class="anim-left">
+          <p style="color:var(--grey);font-size:.96rem;line-height:1.85;margin-bottom:18px;">After seeing countless traders lose money not because of bad strategy, but because of poor decision making and lack of structure, I made it my mission to change that narrative.</p>
+          <p style="color:var(--grey);font-size:.96rem;line-height:1.85;margin-bottom:18px;">At LuckyFXOGO Academy, we don't just teach charts — we build traders who understand the market and control their results. Whether you're a complete beginner or struggling to find consistency, this is where everything changes.</p>
+          <p style="color:var(--grey);font-size:.96rem;line-height:1.85;">Our physical academy in Benin City and our growing online community are testament to our commitment to making quality forex education accessible to all serious traders.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" class="anim-right">
+          <div class="anim-scale anim-delay-1" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:.3s;" onmouseover="this.style.borderColor='rgba(26,86,255,.4)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--blue);">4+</div><div style="font-size:.82rem;color:var(--grey);margin-top:6px;">Years Trading</div></div>
+          <div class="anim-scale anim-delay-2" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:.3s;" onmouseover="this.style.borderColor='rgba(0,200,150,.4)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--green);">500+</div><div style="font-size:.82rem;color:var(--grey);margin-top:6px;">Students</div></div>
+          <div class="anim-scale anim-delay-3" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:.3s;" onmouseover="this.style.borderColor='rgba(26,86,255,.4)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--blue);">3</div><div style="font-size:.82rem;color:var(--grey);margin-top:6px;">Service Types</div></div>
+          <div class="anim-scale anim-delay-4" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:.3s;" onmouseover="this.style.borderColor='rgba(0,200,150,.4)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--green);">95%</div><div style="font-size:.82rem;color:var(--grey);margin-top:6px;">Signal Accuracy</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--navy2);">
+    <div class="wrap">
+      <div class="slabel anim-ready">Our Academy</div>
+      <h2 class="anim-ready anim-delay-1">Inside LuckyFXOGO Physical Academy</h2>
+      <div class="gallery-grid">
+        <div class="anim-ready anim-delay-1"><img src="https://framerusercontent.com/images/YVLDtk9jtb81VzOBl7niLGLs3Uk.jpg" alt="Academy"/></div>
+        <div class="anim-ready anim-delay-2"><img src="https://framerusercontent.com/images/b9c57Cy4AZkJAmr2flkNjwHkX0.jpg" alt="Academy"/></div>
+        <div class="anim-ready anim-delay-3"><img src="https://framerusercontent.com/images/Q9Aejwsyff1g6J5PKIINiVfbQ4A.jpg" alt="Academy"/></div>
+        <div class="anim-ready anim-delay-1"><img src="https://framerusercontent.com/images/Bnf45yQ4ypQjMESwSo70DOx1FQ.jpg" alt="Academy"/></div>
+        <div class="anim-ready anim-delay-2"><img src="https://framerusercontent.com/images/bTgysxp410RQ08W1W6Vj7j0EE.jpg" alt="Academy"/></div>
+        <div class="anim-ready anim-delay-3"><img src="https://framerusercontent.com/images/udALW3INoG74M0g4hezKlT3wMVI.jpg" alt="Academy"/></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-ban">
+    <div class="slabel">Ready?</div>
+    <h2 class="anim-ready">Start Trading with a Real Edge</h2>
+    <p class="anim-ready anim-delay-1">Don't just watch others win — it's your turn to write your success story.</p>
+    <div class="cta-btns anim-ready anim-delay-2">
+      <button class="btn btn-blue" onclick="gp('enroll')">Join Mentorship →</button>
+      <button class="btn btn-out" onclick="gp('contact')">Contact Us</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with knowledge, mentorship, and precision signals needed to achieve consistency and success.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">Signals</a></li><li><a onclick="gp('contact')">Contact</a></li></ul></div>
+        <div class="fcol"><h4>Services</h4><ul><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">VIP Signals</a></li><li><a onclick="gp('account')">Account Mgmt</a></li></ul></div>
+        <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+2349042951791">+234 904 295 1791</a></li><li><a href="https://t.me/ChartChampionsProfitPower" target="_blank">Telegram</a></li><li><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank">Instagram</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ MENTORSHIP ═══ -->
+<div class="page" id="page-mentorship">
+  <div class="ph">
+    <div class="wrap">
+      <div class="slabel">Mentorship Programs</div>
+      <h1>Choose Your Path to<br/><span class="hl">Consistent Profits</span></h1>
+      <p>Choose the mentorship style that fits you best and start your journey to becoming a profitable trader</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="slabel anim-ready">Our Plans</div>
+      <h2 class="anim-ready anim-delay-1">Enroll In Your Preferred Plan</h2>
+      <div class="plans-grid">
+        <div class="plan anim-ready anim-delay-1">
+          <div class="plan-name">Physical Class</div>
+          <div class="plan-price">$65</div>
+          <p class="plan-desc">4 weeks of intensive in-person training at our Benin City campus. Daily live classes, 5 times per week.</p>
+          <ul class="plan-feats">
+            <li><span class="chk">✓</span> 4 weeks intensive training</li>
+            <li><span class="chk">✓</span> Daily live classes (5x/week)</li>
+            <li><span class="chk">✓</span> Earn while you learn</li>
+            <li><span class="chk">✓</span> Certificate of completion</li>
+            <li><span class="chk">✓</span> In-person support</li>
+          </ul>
+          <button class="btn btn-out" style="width:100%;justify-content:center;" onclick="enrollPlan('Physical Class','65')">Enroll Now</button>
+        </div>
+        <div class="plan feat anim-ready anim-delay-2">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Online Mentorship</div>
+          <div class="plan-price">$100</div>
+          <p class="plan-desc">Learn from anywhere. Full 4-week program with live online sessions, recordings, and community support.</p>
+          <ul class="plan-feats">
+            <li><span class="chk">✓</span> 4 weeks intensive training</li>
+            <li><span class="chk">✓</span> Learn from anywhere</li>
+            <li><span class="chk">✓</span> Earn while you learn</li>
+            <li><span class="chk">✓</span> Certificate of completion</li>
+            <li><span class="chk">✓</span> Online community access</li>
+          </ul>
+          <button class="btn btn-blue" style="width:100%;justify-content:center;" onclick="enrollPlan('Online Mentorship','100')">Enroll Now</button>
+        </div>
+        <div class="plan anim-ready anim-delay-3">
+          <div class="plan-name">1-on-1 Mentorship</div>
+          <div class="plan-price">$500</div>
+          <p class="plan-desc">Private mentorship directly with Lucky FX OGO. The most personalized and intensive path to becoming a professional trader.</p>
+          <ul class="plan-feats">
+            <li><span class="chk">✓</span> 4 weeks private sessions</li>
+            <li><span class="chk">✓</span> Direct access to Lucky</li>
+            <li><span class="chk">✓</span> Earn while you learn</li>
+            <li><span class="chk">✓</span> Certificate of completion</li>
+            <li><span class="chk">✓</span> Lifetime guidance</li>
+          </ul>
+          <button class="btn btn-out" style="width:100%;justify-content:center;" onclick="enrollPlan('1-on-1 Mentorship','500')">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--navy2);">
+    <div class="wrap">
+      <div class="slabel anim-ready">Your Instructor</div>
+      <h2 class="anim-ready anim-delay-1">Learn Directly From Lucky FX OGO</h2>
+      <div class="mpro">
+        <div class="mpimg anim-left"><img src="https://framerusercontent.com/images/MNzE62TBgLVzApkVBp05hR7pI.jpg" alt="Lucky FX OGO"/></div>
+        <div class="anim-right">
+          <div class="tag-pill"><span class="dot"></span> 4+ Years Market Experience</div>
+          <h2 style="font-size:1.9rem;">Lucky FX OGO</h2>
+          <p style="color:var(--grey);font-size:.96rem;line-height:1.85;margin:16px 0;">A professional Forex trader with over 4 years of live market experience. Lucky built his academy on one belief: most traders fail not because of bad strategy, but because of poor decision-making and lack of structure.</p>
+          <p style="color:var(--grey);font-size:.96rem;line-height:1.85;margin-bottom:28px;">Every lesson inside this mentorship comes from strategies he personally executes — no theory, no recycled concepts.</p>
+          <ul class="ck-list">
+            <li><span class="ck">✓</span> Real trades, real results — no simulated performance</li>
+            <li><span class="ck">✓</span> Founder of LuckyFXOGO Academy, Benin City</li>
+            <li><span class="ck">✓</span> Has trained 500+ traders across Nigeria</li>
+            <li><span class="ck">✓</span> Active community on Telegram & Instagram</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-ban">
+    <h2 class="anim-ready">Ready to Stop Guessing and Start Winning?</h2>
+    <p class="anim-ready anim-delay-1">Enroll today and start your structured trading journey with Lucky FX OGO.</p>
+    <div class="cta-btns anim-ready anim-delay-2">
+      <button class="btn btn-blue" onclick="gp('enroll')">Enroll Now →</button>
+      <button class="btn btn-out" onclick="gp('contact')">Have Questions?</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with knowledge, mentorship, and precision signals needed to achieve consistency and success.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('about')">About</a></li><li><a onclick="gp('signals')">Signals</a></li><li><a onclick="gp('contact')">Contact</a></li></ul></div>
+        <div class="fcol"><h4>Plans</h4><ul><li><a onclick="enrollPlan('Physical Class','65')">Physical — $65</a></li><li><a onclick="enrollPlan('Online Mentorship','100')">Online — $100</a></li><li><a onclick="enrollPlan('1-on-1 Mentorship','500')">1-on-1 — $500</a></li></ul></div>
+        <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+2349042951791">+234 904 295 1791</a></li><li><a href="https://t.me/ChartChampionsProfitPower" target="_blank">Telegram</a></li><li><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank">Instagram</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ SIGNALS ═══ -->
+<div class="page" id="page-signals">
+  <div class="ph">
+    <div class="wrap">
+      <div class="slabel">VIP Signal Service</div>
+      <h1>Trade Smarter with<br/><span class="hl">Precision Signals</span></h1>
+      <p>Get access to profitable Forex signals. We do the heavy analysis — you take the trades and profit with confidence.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sig-intro">
+        <div class="anim-left">
+          <div class="slabel">What You Get</div>
+          <h2>Every Signal Comes Fully Analyzed</h2>
+          <p style="color:var(--grey);margin-bottom:24px;font-size:.95rem;line-height:1.8;">Our signal service is designed for both beginners and experienced traders who want to make smarter decisions in the market.</p>
+          <ul class="sf-list">
+            <li><div class="sf-ic">🎯</div><div class="sf-tx"><b>Clear Entry & Exit Points</b><span>Know exactly when to enter and when to close your trade.</span></div></li>
+            <li><div class="sf-ic">🛡️</div><div class="sf-tx"><b>Stop Loss & Take Profit Levels</b><span>Risk is calculated and managed on every signal.</span></div></li>
+            <li><div class="sf-ic">📊</div><div class="sf-tx"><b>Full Market Breakdown</b><span>Understand the reasoning behind each trade call.</span></div></li>
+            <li><div class="sf-ic">💬</div><div class="sf-tx"><b>Real-Time Support</b><span>Ask questions and get guidance directly in our signal channel.</span></div></li>
+          </ul>
+        </div>
+        <div class="simg anim-right"><img src="https://framerusercontent.com/images/yOZ11DRCkE5IMyPMbPBC63FuXg.jpg" alt="Signals"/></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--navy2);">
+    <div class="wrap">
+      <div class="slabel anim-ready">Pricing</div>
+      <h2 class="anim-ready anim-delay-1">Choose Your Signal Plan</h2>
+      <div class="sig-plans">
+        <div class="splan anim-ready anim-delay-1">
+          <div class="dur">1 Month</div>
+          <div class="pr">$65</div>
+          <ul class="sfl"><li><span>✓</span> Clear entry & exit points</li><li><span>✓</span> Stop loss & take profit</li><li><span>✓</span> Full market analysis</li><li><span>✓</span> Support access</li></ul>
+          <a href="https://paystack.shop/pay/yorjiwi28f" target="_blank" class="btn btn-out" style="width:100%;justify-content:center;">Get Access</a>
+        </div>
+        <div class="splan pop anim-ready anim-delay-2">
+          <div class="dur">3 Months</div>
+          <div class="pr">$185</div>
+          <ul class="sfl"><li><span>✓</span> Clear entry & exit points</li><li><span>✓</span> Stop loss & take profit</li><li><span>✓</span> Full market analysis</li><li><span>✓</span> Support access</li><li><span>✓</span> Save vs monthly plan</li></ul>
+          <a href="https://paystack.shop/pay/mb97vccbyi" target="_blank" class="btn btn-blue" style="width:100%;justify-content:center;">Get Access</a>
+        </div>
+        <div class="splan anim-ready anim-delay-3">
+          <div class="dur">6 Months</div>
+          <div class="pr">$350</div>
+          <ul class="sfl"><li><span>✓</span> Clear entry & exit points</li><li><span>✓</span> Stop loss & take profit</li><li><span>✓</span> Full market analysis</li><li><span>✓</span> Priority support</li><li><span>✓</span> Best value plan</li></ul>
+          <a href="https://paystack.shop/pay/9xecmabfwp" target="_blank" class="btn btn-out" style="width:100%;justify-content:center;">Get Access</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-ban">
+    <h2 class="anim-ready">Start Profiting from Precision Signals</h2>
+    <p class="anim-ready anim-delay-1">Join hundreds of traders already using our signals to make consistent gains every week.</p>
+    <div class="cta-btns anim-ready anim-delay-2">
+      <a href="https://paystack.shop/pay/yorjiwi28f" target="_blank" class="btn btn-blue">Start 1 Month — $65</a>
+      <a href="https://t.me/ChartChampionsProfitPower" target="_blank" class="btn btn-out">Join Free Community</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with knowledge, mentorship, and precision signals.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('account')">Account Mgmt</a></li><li><a onclick="gp('contact')">Contact</a></li></ul></div>
+        <div class="fcol"><h4>Signal Plans</h4><ul><li><a href="https://paystack.shop/pay/yorjiwi28f" target="_blank">1 Month — $65</a></li><li><a href="https://paystack.shop/pay/mb97vccbyi" target="_blank">3 Months — $185</a></li><li><a href="https://paystack.shop/pay/9xecmabfwp" target="_blank">6 Months — $350</a></li></ul></div>
+        <div class="fcol"><h4>Connect</h4><ul><li><a href="tel:+2349042951791">+234 904 295 1791</a></li><li><a href="https://t.me/ChartChampionsProfitPower" target="_blank">Telegram</a></li><li><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank">Instagram</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ ACCOUNT MANAGEMENT ═══ -->
+<div class="page" id="page-account">
+  <div class="ph">
+    <div class="wrap">
+      <div class="slabel">Account Management</div>
+      <h1>Earn Passively from<br/><span class="hl">Forex</span> — We Trade,<br/>You <span class="hlg">Profit</span></h1>
+      <p>Let our experts trade your account while you earn passively. Safe profit-sharing, full transparency, and weekly updates.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="acct-intro">
+        <div class="anim-left">
+          <div class="slabel">How It Works</div>
+          <h2>Professional Trading.<br/>Your Account. Your Gains.</h2>
+          <p style="color:var(--grey);font-size:.95rem;line-height:1.85;margin:16px 0 20px;">Trading the Forex market requires time, skill, discipline, and consistency — qualities not everyone can maintain daily. Our Account Management Service is designed to help you profit from the Forex market without the stress of trading yourself.</p>
+          <p style="color:var(--grey);font-size:.95rem;line-height:1.85;margin-bottom:28px;">Focus on your personal life, business, or career while our experts handle your Forex account professionally.</p>
+          <button class="btn btn-blue" onclick="gp('contact')">Get Started — Contact Us</button>
+        </div>
+        <div class="acimg anim-right"><img src="https://framerusercontent.com/images/gwHgoIaZklm574ATBGROhwWgtI.jpg" alt="Account Management"/></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--navy2);">
+    <div class="wrap">
+      <div class="slabel anim-ready">Why Choose Us</div>
+      <h2 class="anim-ready anim-delay-1">What Makes Our Account Management Different</h2>
+      <div class="acft-grid">
+        <div class="acft anim-ready anim-delay-1"><div class="fi">💰</div><h3>Passive Income Opportunity</h3><p>You earn from the market while we do all the work — analyzing, entering, and managing trades for consistent growth.</p></div>
+        <div class="acft anim-ready anim-delay-2"><div class="fi">🛡️</div><h3>Strict Risk Management</h3><p>Every trade is executed with a disciplined approach to risk, ensuring your capital is protected while targeting steady returns.</p></div>
+        <div class="acft anim-ready anim-delay-3"><div class="fi">📈</div><h3>Professional Trading Expertise</h3><p>Your account is managed by experienced Forex traders with years of live market experience and a proven track record.</p></div>
+        <div class="acft anim-ready anim-delay-4"><div class="fi">🔍</div><h3>Full Transparency</h3><p>Regular weekly performance updates so you always know exactly how your account is performing. No surprises.</p></div>
+        <div class="acft anim-ready anim-delay-1"><div class="fi">🤝</div><h3>Profit Sharing Model</h3><p>Fair and transparent profit-sharing arrangement — we only succeed when you succeed. Our interests are aligned with yours.</p></div>
+        <div class="acft anim-ready anim-delay-2"><div class="fi">⚡</div><h3>Zero Stress for You</h3><p>No screen time required. No chart analysis. No emotional trading. Just check your weekly report and count your gains.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-ban">
+    <h2 class="anim-ready">Ready to Grow Your Capital Passively?</h2>
+    <p class="anim-ready anim-delay-1">Contact us today to discuss account management terms and get started on your passive income journey.</p>
+    <div class="cta-btns anim-ready anim-delay-2">
+      <button class="btn btn-blue" onclick="gp('contact')">Contact Us Now</button>
+      <a href="https://t.me/ChartChampionsProfitPower" target="_blank" class="btn btn-out">Join Our Community</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with knowledge, mentorship, and precision signals.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">Signals</a></li><li><a onclick="gp('contact')">Contact</a></li></ul></div>
+        <div class="fcol"><h4>Services</h4><ul><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">VIP Signals</a></li><li><a onclick="gp('account')">Account Mgmt</a></li></ul></div>
+        <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+2349042951791">+234 904 295 1791</a></li><li><a href="https://t.me/ChartChampionsProfitPower" target="_blank">Telegram</a></li><li><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank">Instagram</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <div class="ph">
+    <div class="wrap">
+      <div class="slabel">Get In Touch</div>
+      <h1>We'd Love to<br/><span class="hl">Hear From You</span></h1>
+      <p>Have questions about our services? Ready to enroll? Reach out and we'll get back to you quickly.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cg">
+        <div class="ci anim-left">
+          <h3>Contact Information</h3>
+          <div class="citm"><div class="cicn">📞</div><div><div class="cl">Phone / WhatsApp</div><div class="cv"><a href="tel:+2349042951791">+234 904 295 1791</a></div></div></div>
+          <div class="citm"><div class="cicn">📍</div><div><div class="cl">Physical Academy</div><div class="cv">No. 165, Airport Road, Benin City, Edo State</div></div></div>
+          <div class="citm"><div class="cicn">✈️</div><div><div class="cl">Telegram Community</div><div class="cv"><a href="https://t.me/ChartChampionsProfitPower" target="_blank" style="color:var(--blue2);">@ChartChampionsProfitPower</a></div></div></div>
+          <div class="citm"><div class="cicn">📸</div><div><div class="cl">Instagram</div><div class="cv"><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank" style="color:var(--blue2);">@luckyfxogo_academy</a></div></div></div>
+          <div class="citm" style="border-bottom:none;"><div class="cicn">🐦</div><div><div class="cl">X (Twitter)</div><div class="cv"><a href="https://twitter.com/LuckyFxOgo" target="_blank" style="color:var(--blue2);">@LuckyFxOgo</a></div></div></div>
+          <div class="soc-row">
+            <a href="https://t.me/ChartChampionsProfitPower" target="_blank" class="soc-btn">✈️ Telegram</a>
+            <a href="https://www.instagram.com/luckyfxogo_academy" target="_blank" class="soc-btn">📸 Instagram</a>
+          </div>
+        </div>
+        <div class="cf anim-right">
+          <h3>Send Us a Message</h3>
+          <div class="fr">
+            <div class="fg"><label>First Name</label><input type="text" id="cfn" placeholder="John"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" id="cln" placeholder="Doe"/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" id="cem" placeholder="john@example.com"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" id="cph" placeholder="+234..."/></div>
+          <div class="fg"><label>I'm Interested In</label>
+            <select id="cint">
+              <option value="">Select a service...</option>
+              <option>Mentorship — Physical Class ($65)</option>
+              <option>Mentorship — Online ($100)</option>
+              <option>Mentorship — 1-on-1 ($500)</option>
+              <option>VIP Signals (1 Month — $65)</option>
+              <option>VIP Signals (3 Months — $185)</option>
+              <option>VIP Signals (6 Months — $350)</option>
+              <option>Account Management</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea id="cmsg" placeholder="Tell us about yourself and what you're looking to achieve..."></textarea></div>
+          <button class="btn btn-blue" id="csubBtn" style="width:100%;justify-content:center;" onclick="subContactForm()">Send Message →</button>
+          <div class="fsuc" id="cfsuc">✅ Thanks! We'll get back to you within 24 hours via WhatsApp or email.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with knowledge, mentorship, and precision signals needed to achieve consistency and success.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('about')">About</a></li><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">Signals</a></li></ul></div>
+        <div class="fcol"><h4>Services</h4><ul><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">VIP Signals</a></li><li><a onclick="gp('account')">Account Mgmt</a></li></ul></div>
+        <div class="fcol"><h4>Legal</h4><ul><li><a href="#" onclick="return false;">Privacy Policy</a></li><li><a href="#" onclick="return false;">Terms of Service</a></li><li><a href="#" onclick="return false;">Risk Disclaimer</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span>No. 165 Airport Road, Benin City, Edo State</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ ENROLLMENT PAGE ═══ -->
+<div class="page" id="page-enroll">
+  <div class="enroll-hero">
+    <div class="particles" id="particles-enroll"></div>
+    <div class="wrap">
+      <div class="slabel">Enrollment</div>
+      <h1>Secure Your Spot at<br/><span class="hl">LuckyFXOGO Academy</span></h1>
+      <p>Fill in your details below, choose your plan, and complete payment via Paystack. Your journey to consistent profits starts today.</p>
+    </div>
+  </div>
+
+  <section class="enroll-sec">
+    <div class="enroll-wrap">
+
+      <!-- Plan Selector -->
+      <div class="anim-ready">
+        <div class="slabel" style="margin-bottom:16px;">Step 1 — Choose Your Plan</div>
+        <div class="plan-select-grid" id="planGrid">
+          <div class="plan-opt" onclick="selectPlan(this,'Physical Class',65,'mvbaf4wc5c')" data-plan="Physical Class" data-amount="65" data-ref="mvbaf4wc5c">
+            <div class="po-type">In-Person</div>
+            <div class="po-price">$65</div>
+            <div class="po-name">Physical Class</div>
+          </div>
+          <div class="plan-opt selected" onclick="selectPlan(this,'Online Mentorship',100,'nn7iwckjdc')" data-plan="Online Mentorship" data-amount="100" data-ref="nn7iwckjdc">
+            <div class="po-type">Most Popular</div>
+            <div class="po-price">$100</div>
+            <div class="po-name">Online Mentorship</div>
+          </div>
+          <div class="plan-opt" onclick="selectPlan(this,'1-on-1 Mentorship',500,'0pj9sa9ywe')" data-plan="1-on-1 Mentorship" data-amount="500" data-ref="0pj9sa9ywe">
+            <div class="po-type">Premium</div>
+            <div class="po-price">$500</div>
+            <div class="po-name">1-on-1 Private</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enrollment Form -->
+      <div class="enroll-form anim-ready anim-delay-2" id="enrollFormWrap">
+        <h3><span class="step-badge">2</span> Your Details</h3>
+        <div class="fr">
+          <div class="fg"><label>First Name *</label><input type="text" id="efn" placeholder="John"/></div>
+          <div class="fg"><label>Last Name *</label><input type="text" id="eln" placeholder="Doe"/></div>
+        </div>
+        <div class="fg"><label>Email Address *</label><input type="email" id="eem" placeholder="john@example.com"/></div>
+        <div class="fg"><label>Phone Number (WhatsApp) *</label><input type="tel" id="eph" placeholder="+234 800 000 0000"/></div>
+        <div class="fg"><label>State / City</label><input type="text" id="ecity" placeholder="e.g. Lagos, Benin City..."/></div>
+        <div class="fg"><label>Trading Experience</label>
+          <select id="eexp">
+            <option value="Complete Beginner">Complete Beginner — Never traded before</option>
+            <option value="Some Experience">Some Experience — Tried but struggling</option>
+            <option value="Intermediate">Intermediate — Know the basics, need structure</option>
+            <option value="Advanced">Advanced — Looking to sharpen skills</option>
+          </select>
+        </div>
+        <div class="fg"><label>How did you hear about us?</label>
+          <select id="eref">
+            <option>Instagram</option>
+            <option>Telegram</option>
+            <option>WhatsApp</option>
+            <option>Friend / Referral</option>
+            <option>X (Twitter)</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Any questions or special requests?</label><textarea id="enote" placeholder="Optional — let us know anything you'd like us to know before you start..."></textarea></div>
+
+        <div class="section-divider"></div>
+        <h3><span class="step-badge">3</span> Confirm & Pay</h3>
+        <div class="selected-plan-display">
+          <div class="spd-left">Selected Plan: <strong id="selectedPlanName">Online Mentorship</strong></div>
+          <div class="spd-right" id="selectedPlanPrice">$100</div>
+        </div>
+
+        <button class="pay-btn" id="payBtn" onclick="initiatePayment()">
+          <span class="pay-icon">🔒</span>
+          <span id="payBtnText">Pay Securely with Paystack</span>
+        </button>
+        <div class="trust-badges">
+          <div class="trust-badge"><span>🔒</span> SSL Secured</div>
+          <div class="trust-badge"><span>✅</span> Paystack Protected</div>
+          <div class="trust-badge"><span>⚡</span> Instant Confirmation</div>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="enroll-success" id="enrollSuccess">
+        <div class="es-icon">🎉</div>
+        <h3>Enrollment Successful!</h3>
+        <p>Welcome to LuckyFXOGO Academy! Your payment has been received and a confirmation has been sent to your email. We'll reach out via WhatsApp within 24 hours with your onboarding details.<br/><br/>
+        In the meantime, join our Telegram community:</p>
+        <br/>
+        <a href="https://t.me/ChartChampionsProfitPower" target="_blank" class="btn btn-blue" style="margin:0 auto;display:inline-flex;">Join Telegram Community →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg2">
+        <div class="fbrand"><div class="logo" onclick="gp('home')"><div class="logo-icon">L</div><div>Lucky<span class="bl">FX</span>OGO</div></div><p>Empowering traders with knowledge, mentorship, and precision signals needed to achieve consistency and success.</p></div>
+        <div class="fcol"><h4>Quick Links</h4><ul><li><a onclick="gp('home')">Home</a></li><li><a onclick="gp('about')">About</a></li><li><a onclick="gp('mentorship')">Mentorship</a></li><li><a onclick="gp('signals')">Signals</a></li></ul></div>
+        <div class="fcol"><h4>Plans</h4><ul><li><a onclick="selectPlan(null,'Physical Class',65,'mvbaf4wc5c');gp('enroll')">Physical — $65</a></li><li><a onclick="selectPlan(null,'Online Mentorship',100,'nn7iwckjdc');gp('enroll')">Online — $100</a></li><li><a onclick="selectPlan(null,'1-on-1 Mentorship',500,'0pj9sa9ywe');gp('enroll')">1-on-1 — $500</a></li></ul></div>
+        <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+2349042951791">+234 904 295 1791</a></li><li><a href="https://t.me/ChartChampionsProfitPower" target="_blank">Telegram</a></li><li><a href="https://www.instagram.com/luckyfxogo_academy" target="_blank">Instagram</a></li></ul></div>
+      </div>
+      <div class="fbot"><span>© 2025 LuckyFXOGO Academy. All Rights Reserved.</span><span class="cra-credit">Created by <a href="#" onclick="return false;">CRA-Tech</a></span></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ═══ ENROLLMENT STATE ═══ */
+let currentPlan = { name: 'Online Mentorship', amount: 100, ref: 'nn7iwckjdc' };
+
+function selectPlan(el, name, amount, ref) {
+  currentPlan = { name, amount, ref };
+  document.getElementById('selectedPlanName').textContent = name;
+  document.getElementById('selectedPlanPrice').textContent = '$' + amount;
+  // Update UI
+  document.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected'));
+  if (el) el.classList.add('selected');
+  else {
+    document.querySelectorAll('.plan-opt').forEach(o => {
+      if (o.dataset.plan === name) o.classList.add('selected');
+    });
+  }
+}
+
+function enrollPlan(name, amount) {
+  const refs = { 'Physical Class':'mvbaf4wc5c', 'Online Mentorship':'nn7iwckjdc', '1-on-1 Mentorship':'0pj9sa9ywe' };
+  selectPlan(null, name, parseInt(amount), refs[name] || '');
+  gp('enroll');
+}
+
+/* ═══ PAYSTACK PAYMENT ═══ */
+function initiatePayment() {
+  const fn = document.getElementById('efn').value.trim();
+  const ln = document.getElementById('eln').value.trim();
+  const em = document.getElementById('eem').value.trim();
+  const ph = document.getElementById('eph').value.trim();
+
+  if (!fn || !ln) { showFieldError('efn', 'Please enter your first and last name.'); return; }
+  if (!em || !em.includes('@')) { showFieldError('eem', 'Please enter a valid email address.'); return; }
+  if (!ph) { showFieldError('eph', 'Please enter your phone number.'); return; }
+
+  const btn = document.getElementById('payBtn');
+  btn.disabled = true;
+  document.getElementById('payBtnText').innerHTML = '<span class="spinner"></span> Processing...';
+
+  // Convert USD to NGN (approx rate — update as needed)
+  const usdToNgn = 1580;
+  const amountNgn = currentPlan.amount * usdToNgn * 100; // Paystack uses kobo
+
+  const handler = PaystackPop.setup({
+    key: 'pk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', // Replace with your Paystack public key
+    email: em,
+    amount: amountNgn,
+    currency: 'NGN',
+    ref: 'LFX_' + Date.now(),
+    metadata: {
+      custom_fields: [
+        { display_name: 'Full Name', variable_name: 'full_name', value: fn + ' ' + ln },
+        { display_name: 'Phone', variable_name: 'phone', value: ph },
+        { display_name: 'Plan', variable_name: 'plan', value: currentPlan.name },
+        { display_name: 'City', variable_name: 'city', value: document.getElementById('ecity').value }
+      ]
+    },
+    onClose: function() {
+      btn.disabled = false;
+      document.getElementById('payBtnText').textContent = 'Pay Securely with Paystack';
+    },
+    callback: function(response) {
+      // Send enrollment email via EmailJS
+      sendEnrollmentEmail(fn, ln, em, ph, response.reference);
+      // Show success
+      document.getElementById('enrollFormWrap').style.display = 'none';
+      document.getElementById('enrollSuccess').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  handler.openIframe();
+}
+
+/* ═══ EMAILJS — ENROLLMENT ═══ */
+// Initialize EmailJS (replace with your Service ID, Template ID, Public Key)
+// emailjs.init("YOUR_PUBLIC_KEY");
+
+function sendEnrollmentEmail(fn, ln, em, ph, txRef) {
+  const city = document.getElementById('ecity').value || 'Not provided';
+  const exp = document.getElementById('eexp').value || 'Not specified';
+  const ref = document.getElementById('eref').value || 'Not specified';
+  const note = document.getElementById('enote').value || 'None';
+
+  // Using EmailJS — configure your service on emailjs.com
+  // emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+  //   to_email: "crayonralph54@gmail.com",
+  //   student_name: fn + ' ' + ln,
+  //   student_email: em,
+  //   student_phone: ph,
+  //   plan: currentPlan.name,
+  //   amount: '$' + currentPlan.amount,
+  //   city: city,
+  //   experience: exp,
+  //   referral: ref,
+  //   notes: note,
+  //   tx_ref: txRef
+  // });
+
+  // Fallback: mailto link (opens email client)
+  const subject = encodeURIComponent('New Enrollment: ' + fn + ' ' + ln + ' — ' + currentPlan.name);
+  const body = encodeURIComponent(
+    'NEW ENROLLMENT — LUCKYFXOGO ACADEMY\n\n' +
+    'Student Name: ' + fn + ' ' + ln + '\n' +
+    'Email: ' + em + '\n' +
+    'Phone: ' + ph + '\n' +
+    'Plan: ' + currentPlan.name + ' ($' + currentPlan.amount + ')\n' +
+    'City: ' + city + '\n' +
+    'Experience: ' + exp + '\n' +
+    'Referred by: ' + ref + '\n' +
+    'Notes: ' + note + '\n' +
+    'Transaction Ref: ' + txRef
+  );
+  // Silent fallback — will open in background if supported
+  try {
+    const a = document.createElement('a');
+    a.href = 'mailto:crayonralph54@gmail.com?subject=' + subject + '&body=' + body;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } catch(e) {}
+}
+
+/* ═══ CONTACT FORM ═══ */
+function subContactForm() {
+  const fn = document.getElementById('cfn').value.trim();
+  const em = document.getElementById('cem').value.trim();
+  const ph = document.getElementById('cph').value.trim();
+  const msg = document.getElementById('cmsg').value.trim();
+
+  if (!fn) { showFieldError('cfn', 'Please enter your name.'); return; }
+  if (!em || !em.includes('@')) { showFieldError('cem', 'Please enter a valid email.'); return; }
+
+  const btn = document.getElementById('csubBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Sending...';
+
+  // Send via mailto
+  const ln = document.getElementById('cln').value.trim();
+  const interest = document.getElementById('cint').value;
+  const subject = encodeURIComponent('Enquiry from ' + fn + ' ' + ln);
+  const body = encodeURIComponent(
+    'NAME: ' + fn + ' ' + ln + '\nEMAIL: ' + em + '\nPHONE: ' + ph +
+    '\nINTEREST: ' + interest + '\nMESSAGE:\n' + msg
+  );
+
+  setTimeout(() => {
+    window.location.href = 'mailto:crayonralph54@gmail.com?subject=' + subject + '&body=' + body;
+    document.getElementById('cfsuc').style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = 'Send Message →';
+  }, 800);
+}
+
+function showFieldError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.borderColor = '#ff4d6d';
+  el.style.boxShadow = '0 0 0 3px rgba(255,77,109,.15)';
+  el.placeholder = msg;
+  el.focus();
+  setTimeout(() => {
+    el.style.borderColor = '';
+    el.style.boxShadow = '';
+  }, 3000);
+}
+
+/* ═══ PAGE NAVIGATION ═══ */
+const pageIds = ['home','about','mentorship','signals','account','contact','enroll'];
+const navIds = { home:'nh', about:'na', mentorship:'nm', signals:'ns', account:'nac', contact:'nc', enroll:null };
+
+function gp(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + n);
+  if (pg) pg.classList.add('active');
+  pageIds.forEach(k => {
+    const id = navIds[k];
+    if (id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+  });
+  const activeNavId = navIds[n];
+  if (activeNavId) { const el = document.getElementById(activeNavId); if (el) el.classList.add('active'); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Trigger animations after page switch
+  setTimeout(() => triggerAnimations(), 100);
+}
+
+function tmob() {
+  const mob = document.getElementById('mobn');
+  const hbg = document.getElementById('hbg');
+  mob.classList.toggle('open');
+  hbg.classList.toggle('open');
+}
+
+/* ═══ SCROLL ANIMATIONS ═══ */
+function triggerAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.page.active .anim-ready, .page.active .anim-left, .page.active .anim-right, .page.active .anim-scale').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+/* ═══ PARTICLES ═══ */
+function spawnParticles(containerId) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left:${Math.random() * 100}%;
+      bottom:${Math.random() * 20}%;
+      width:${2 + Math.random() * 3}px;
+      height:${2 + Math.random() * 3}px;
+      opacity:${0.2 + Math.random() * 0.5};
+      animation-duration:${6 + Math.random() * 12}s;
+      animation-delay:${Math.random() * 8}s;
+    `;
+    c.appendChild(p);
+  }
+}
+
+/* ═══ NAV SCROLL EFFECT ═══ */
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 20) {
+    nav.style.background = 'rgba(6,9,15,0.98)';
+    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,.5)';
+  } else {
+    nav.style.background = 'rgba(6,9,15,0.94)';
+    nav.style.boxShadow = 'none';
+  }
+});
+
+/* ═══ INIT ═══ */
+document.addEventListener('DOMContentLoaded', () => {
+  spawnParticles('particles-home');
+  spawnParticles('particles-about');
+  spawnParticles('particles-enroll');
+  triggerAnimations();
+
+  // Re-trigger on page switches
+  document.querySelectorAll('[onclick*="gp("]').forEach(el => {
+    el.addEventListener('click', () => setTimeout(triggerAnimations, 200));
+  });
+});
+
+// Responsive fixes
+const style = document.createElement('style');
+style.textContent = `
+@media(max-width:960px){
+  .two-col-text{grid-template-columns:1fr!important;}
+}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
